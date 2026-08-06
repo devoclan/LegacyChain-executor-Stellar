@@ -6,6 +6,16 @@ LegacyChain Executor-Stellar
 
 LegacyChain Executor-Stellar enables automatic distribution of Stellar assets (XLM and tokens) to pre-defined beneficiaries if a user fails to check in for 1 year. This moves away from active DeFi trading into passive, long-term asset management and estate planning on the blockchain.
 
+ Repositories
+
+This project is split across three repositories, one per component:
+
+- [legacychain-executor-stellar-contract](https://github.com/jhayniffy/legacychain-executor-stellar-contract) — Soroban smart contracts (Rust)
+- [legacychain-executor-stellar-backend](https://github.com/jhayniffy/legacychain-executor-stellar-backend) — API service (Node.js/Express/TypeScript)
+- [legacychain-executor-stellar-frontend](https://github.com/jhayniffy/legacychain-executor-stellar-frontend) — Web app (React/Vite/TypeScript)
+
+This repository remains the entry point for architecture, high-level docs, and links to each component. See each linked repo's README for setup instructions specific to that component.
+
 Architecture
 
 ```
@@ -49,6 +59,8 @@ Architecture
 ```
 
  Project Structure
+
+> As of the split into separate repositories, `contract/`, `backend/`, and `frontend/` below each live in their own repo (linked in [Repositories](#repositories)) rather than as subfolders here. The structure is kept for reference.
 
 ```
 legacychain-executor-stellar/
@@ -570,17 +582,18 @@ export const Dashboard: React.FC = () => {
 
   Installation
 
-  1. Clone the Repository
+  1. Clone the Repositories
 
 ```bash
-git clone https://github.com/yourusername/legacychain-executor-stellar.git
-cd legacychain-executor-stellar
+git clone https://github.com/jhayniffy/legacychain-executor-stellar-contract.git
+git clone https://github.com/jhayniffy/legacychain-executor-stellar-backend.git
+git clone https://github.com/jhayniffy/legacychain-executor-stellar-frontend.git
 ```
 
  2. Setup Smart Contracts
 
 ```bash
-cd contract
+cd legacychain-executor-stellar-contract
 cargo build --target wasm32-unknown-unknown --release
 soroban contract deploy --wasm target/wasm32-unknown-unknown/release/inheritance_contract.wasm --network testnet
 ```
@@ -588,7 +601,7 @@ soroban contract deploy --wasm target/wasm32-unknown-unknown/release/inheritance
  3. Setup Backend
 
 ```bash
-cd backend
+cd legacychain-executor-stellar-backend
 npm install
 cp .env.example .env
 # Edit .env with your configuration
@@ -599,7 +612,7 @@ npm run dev
  4. Setup Frontend
 
 ```bash
-cd frontend
+cd legacychain-executor-stellar-frontend
 npm install
 cp .env.example .env
 # Edit .env with backend API URL
